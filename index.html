@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/svg+xml" href="zavion-icon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAVION | زاویون</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma;background:#f0f5fc;color:#172c49}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+#login{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#061b3d,#1267bc);
+ padding:20px
+}
+.loginbox{
+ background:white;color:#183354;width:100%;max-width:420px;
+ padding:30px;border-radius:22px;box-shadow:0 20px 60px #0005
+}
+.logo{font-size:35px;font-weight:bold;color:#1677db;text-align:center}
+.sub{text-align:center;color:#71839a}
+input,select,textarea{
+ width:100%;padding:13px;margin:7px 0;border:1px solid #d4dfed;
+ border-radius:9px;background:white;font-size:14px
+}
+.primary{
+ background:#1678dc;color:white;border:0;padding:13px;
+ border-radius:9px;width:100%;font-size:16px;margin-top:10px
+}
+#app{display:none;min-height:100vh}
+header{
+ background:#0b2b53;color:white;padding:18px 22px;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px
+}
+header strong{font-size:24px;color:#64b4ff}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{
+ width:230px;background:#102d52;color:white;padding:15px;
+ flex-shrink:0
+}
+aside button{
+ display:block;width:100%;text-align:right;padding:13px;
+ background:transparent;border:0;color:white;border-radius:8px;
+ margin:3px 0;font-size:14px
+}
+aside button:hover,aside button.active{background:#205a96}
+main{flex:1;padding:25px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{color:#155b9e;margin-top:0}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;margin:20px 0
+}
+.card{
+ background:white;padding:20px;border-radius:13px;
+ box-shadow:0 3px 15px #183b6110
+}
+.stat{font-size:25px;color:#1678dc;font-weight:bold;margin-top:10px}
+.form{
+ background:white;padding:18px;border-radius:13px;
+ margin:15px 0;max-width:650px
+}
+.form button{width:auto;padding:11px 20px}
+table{width:100%;border-collapse:collapse;background:white;margin-top:15px}
+td,th{padding:12px;border-bottom:1px solid #e5ebf3;text-align:right}
+th{background:#e7f1fc;color:#174e82}
+.smallbtn{
+ background:#e34d5c;color:white;border:0;padding:7px 11px;border-radius:6px
+}
+.secondary{background:#1678dc;color:white;border:0;padding:10px;border-radius:8px}
+.notice{color:#71839a;font-size:13px}
+#calculator{max-width:320px;background:#102d52;padding:15px;border-radius:15px}
+#calcDisplay{background:#fff;font-size:25px;text-align:left}
+.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.calcgrid button{padding:17px;border:0;border-radius:8px;background:#e2efff;color:#123e6e;font-size:18px}
+@media(max-width:700px){
+ .layout{display:block}
+ aside{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+ main{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- صفحه ورود -->
+<section id="login">
+<div class="loginbox">
+<div class="logo">ZAVION</div>
+<p class="sub">قدرت • نوآوری • آینده</p>
+<h2 style="text-align:center">ورود به زاویون</h2>
+
+<form id="loginForm">
+<input id="userName" placeholder="نام" required>
+<input id="userEmail" type="email" placeholder="ایمیل" required>
+<input id="userCode" placeholder="کد ملی آزمایشی" required>
+<input id="userPassword" type="password" placeholder="رمز عبور اختصاصی" required>
+<button class="primary">ورود به زاویون</button>
+</form>
+<p class="notice">این نسخه آزمایشی است؛ اطلاعات واقعی و حساس وارد نکن.</p>
+</div>
+</section>
+
+<!-- برنامه اصلی -->
+<div id="app">
+<header>
+<strong>ZAVION</strong>
+<span id="headerName"></span>
+</header>
+
+<div class="layout">
+<aside id="menu">
+<button class="active" onclick="showPage('dashboard',this)">🏠 داشبورد</button>
+<button onclick="showPage('finance',this)">💰 مدیریت مالی</button>
+<button onclick="showPage('accounting',this)">📊 حسابداری</button>
+<button onclick="showPage('calendar',this)">📅 تقویم شمسی</button>
+<button onclick="showPage('meetings',this)">🤝 مدیریت جلسات</button>
+<button onclick="showPage('calculator',this)">🧮 ماشین حساب</button>
+<button onclick="showPage('invoices',this)">🧾 فاکتورها</button>
+<button onclick="showPage('fines',this)">⚠️ اشخاص و جریمه‌ها</button>
+<button onclick="showPage('profile',this)">👤 پروفایل</button>
+<button onclick="showPage('settings',this)">⚙️ تنظیمات</button>
+<button onclick="logout()">🚪 خروج</button>
+</aside>
+
+<main>
+
+<!-- داشبورد -->
+<section id="dashboard" class="page active">
+<h2>داشبورد مدیریت زاویون</h2>
+<p>به مرکز مدیریت زاویون خوش آمدی.</p>
+<div class="grid">
+<div class="card">💰 مجموع درآمد<div class="stat" id="totalIncome">۰</div></div>
+<div class="card">💸 مجموع هزینه<div class="stat" id="totalExpense">۰</div></div>
+<div class="card">🧾 تعداد فاکتورها<div class="stat" id="invoiceCount">۰</div></div>
+<div class="card">🤝 تعداد جلسات<div class="stat" id="meetingCount">۰</div></div>
+<div class="card">⚠️ جریمه‌های ثبت‌شده<div class="stat" id="fineCount">۰</div></div>
+</div>
+<div class="card">
+<h3>وضعیت زاویون</h3>
+<p>تمام بخش‌های مدیریتی از منوی کناری قابل دسترسی هستند.</p>
+</div>
+</section>
+
+<!-- مدیریت مالی -->
+<section id="finance" class="page">
+<h2>مدیریت مالی</h2>
+<div class="form">
+<h3>ثبت تراکنش مالی</h3>
+<input id="finTitle" placeholder="عنوان تراکنش">
+<input id="finAmount" type="number" placeholder="مبلغ به تومان">
+<select id="finType">
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select>
+<input id="finDate" type="text" placeholder="تاریخ شمسی، مثال ۱۴۰۵/۰۸/۱۷">
+<button class="primary" onclick="addFinance()">ثبت تراکنش</button>
+</div>
+<div id="financeList"></div>
+</section>
+
+<!-- حسابداری -->
+<section id="accounting" class="page">
+<h2>حسابداری</h2>
+<div class="grid">
+<div class="card">مجموع درآمد<div class="stat" id="accIncome">۰</div></div>
+<div class="card">مجموع هزینه<div class="stat" id="accExpense">۰</div></div>
+<div class="card">سود یا زیان<div class="stat" id="accBalance">۰</div></div>
+</div>
+<div class="card">
+<h3>گزارش حسابداری</h3>
+<p id="accReport"></p>
+</div>
+</section>
+
+<!-- تقویم -->
+<section id="calendar" class="page">
+<h2>تقویم مدیریت</h2>
+<div class="card">
+<p>تاریخ امروز سیستم:</p>
+<div class="stat" id="todayDate"></div>
+<p class="notice">برای ثبت برنامه‌ها از بخش مدیریت جلسات استفاده کن.</p>
+</div>
+</section>
+
+<!-- جلسات -->
+<section id="meetings" class="page">
+<h2>مدیریت جلسات</h2>
+<div class="form">
+<h3>ثبت جلسه جدید</h3>
+<input id="meetingTitle" placeholder="عنوان جلسه">
+<input id="meetingPerson" placeholder="نام شخص یا شرکت">
+<input id="meetingDate" placeholder="تاریخ جلسه شمسی">
+<input id="meetingTime" type="time">
+<textarea id="meetingDesc" placeholder="توضیحات جلسه"></textarea>
+<button class="primary" onclick="addMeeting()">ثبت جلسه</button>
+</div>
+<div id="meetingList"></div>
+</section>
+
+<!-- ماشین حساب -->
+<section id="calculator" class="page">
+<h2>ماشین حساب زاویون</h2>
+<div id="calculator">
+<input id="calcDisplay" readonly placeholder="۰">
+<div class="calcgrid">
+<button onclick="calcAdd('7')">۷</button>
+<button onclick="calcAdd('8')">۸</button>
+<button onclick="calcAdd('9')">۹</button>
+<button onclick="calcAdd('/')">÷</button>
+<button onclick="calcAdd('4')">۴</button>
+<button onclick="calcAdd('5')">۵</button>
+<button onclick="calcAdd('6')">۶</button>
+<button onclick="calcAdd('*')">×</button>
+<button onclick="calcAdd('1')">۱</button>
+<button onclick="calcAdd('2')">۲</button>
+<button onclick="calcAdd('3')">۳</button>
+<button onclick="calcAdd('-')">−</button>
+<button onclick="calcAdd('0')">۰</button>
+<button onclick="calcAdd('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="calcAdd('+')">+</button>
+<button onclick="clearCalc()" style="grid-column:span 4;background:#efb5b5">پاک کردن</button>
+</div>
+</div>
+</section>
+
+<!-- فاکتورها -->
+<section id="invoices" class="page">
+<h2>مدیریت فاکتورها</h2>
+<div class="form">
+<h3>صدور فاکتور</h3>
+<input id="invPerson" placeholder="نام مشتری">
+<input id="invTitle" placeholder="شرح کالا یا خدمات">
+<input id="invAmount" type="number" placeholder="مبلغ فاکتور">
+<input id="invDate" placeholder="تاریخ صدور شمسی">
+<select id="invStatus">
+<option>پرداخت نشده</option>
+<option>پرداخت شده</option>
+</select>
+<button class="primary" onclick="addInvoice()">ثبت فاکتور</button>
+</div>
+<div id="invoiceList"></div>
+</section>
+
+<!-- اشخاص و جریمه‌ها -->
+<section id="fines" class="page">
+<h2>مدیریت اشخاص و جریمه‌ها</h2>
+<div class="form">
+<h3>ثبت شخص و بدهی</h3>
+<input id="finePerson" placeholder="نام شخص">
+<input id="fineAmount" type="number" placeholder="مبلغ پرداخت‌نشده">
+<input id="fineReason" placeholder="دلیل پرداخت نکردن">
+<input id="fineDate" placeholder="تاریخ ثبت شمسی">
+<input id="fineDue" placeholder="مهلت پرداخت">
+<button class="primary" onclick="addFine()">ثبت بدهی</button>
+</div>
+<div id="fineList"></div>
+</section>
+
+<!-- پروفایل -->
+<section id="profile" class="page">
+<h2>پروفایل اختصاصی</h2>
+<div class="form">
+<h3>اطلاعات پروفایل</h3>
+<input id="profileName" placeholder="نام">
+<input id="profileEmail" placeholder="ایمیل">
+<textarea id="profileBio" placeholder="درباره من"></textarea>
+<button class="primary" onclick="saveProfile()">ذخیره پروفایل</button>
+<div id="profileResult"></div>
+</div>
+</section>
+
+<!-- تنظیمات -->
+<section id="settings" class="page">
+<h2>تنظیمات زاویون</h2>
+<div class="card">
+<h3>تنظیمات برنامه</h3>
+<label>نام سایت</label>
+<input id="siteName" value="ZAVION">
+<button class="primary" onclick="saveSettings()">ذخیره تنظیمات</button>
+<button class="primary" style="background:#d94b5b" onclick="clearData()">پاک کردن تمام اطلاعات آزمایشی</button>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<script>
+const keys={
+ finance:'zavion_finance',
+ meetings:'zavion_meetings',
+ invoices:'zavion_invoices',
+ fines:'zavion_fines'
+};
+
+function getData(key){
+ return JSON.parse(localStorage.getItem(key)||'[]');
+}
+function saveData(key,data){
+ localStorage.setItem(key,JSON.stringify(data));
+}
+
+let currentUser='';
+
+document.getElementById('loginForm').onsubmit=function(e){
+ e.preventDefault();
+ currentUser=document.getElementById('userName').value.trim();
+ if(!currentUser)return;
+ sessionStorage.setItem('zavion_user',currentUser);
+ openApp();
+};
+
+function openApp(){
+ currentUser=sessionStorage.getItem('zavion_user');
+ if(!currentUser)return;
+ document.getElementById('login').style.display='none';
+ document.getElementById('app').style.display='block';
+ document.getElementById('headerName').textContent='خوش آمدی، '+currentUser;
+ document.getElementById('profileName').value=currentUser;
+ document.getElementById('profileEmail').value=
+ document.getElementById('userEmail').value||'';
+ refreshAll();
+}
+
+function logout(){
+ sessionStorage.removeItem('zavion_user');
+ location.reload();
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('#menu button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ refreshAll();
+}
+
+function money(n){
+ return Number(n||0).toLocaleString('fa-IR')+' تومان';
+}
+
+function table(title,headers,rows){
+ let html='<div class="card"><h3>'+title+'</h3><table><tr>';
+ headers.forEach(h=>html+='<th>'+h+'</th>');
+ html+='<th>عملیات</th></tr>';
+ rows.forEach((r,i)=>{
+ html+='<tr>'+r.map(v=>'<td>'+v+'</td>').join('');
+ html+='<td><button class="smallbtn" onclick="'+r[r.length-1]+'">حذف</button></td></tr>';
+ });
+ html+='</table></div>';
+ return html;
+}
+
+function addFinance(){
+ let title=finTitle.value.trim(),amount=Number(finAmount.value);
+ if(!title||amount<=0)return alert('اطلاعات را کامل وارد کن');
+ let a=getData(keys.finance);
+ a.push({title,amount,type:finType.value,date:finDate.value});
+ saveData(keys.finance,a);
+ finTitle.value='';finAmount.value='';
+ refreshAll();
+}
+
+function addMeeting(){
+ if(!meetingTitle.value.trim())return alert('عنوان جلسه را وارد کن');
+ let a=getData(keys.meetings);
+ a.push({title:meetingTitle.value,person:meetingPerson.value,
+ date:meetingDate.value,time:meetingTime.value,desc:meetingDesc.value});
+ saveData(keys.meetings,a);
+ meetingTitle.value='';meetingPerson.value='';meetingDesc.value='';
+ refreshAll();
+}
+
+function addInvoice(){
+ if(!invPerson.value.trim()||Number(invAmount.value)<=0)
+ return alert('اطلاعات فاکتور را کامل کن');
+ let a=getData(keys.invoices);
+ a.push({person:invPerson.value,title:invTitle.value,
+ amount:Number(invAmount.value),date:invDate.value,status:invStatus.value});
+ saveData(keys.invoices,a);
+ invPerson.value='';invTitle.value='';invAmount.value='';
+ refreshAll();
+}
+
+function addFine(){
+ if(!finePerson.value.trim()||Number(fineAmount.value)<=0)
+ return alert('اطلاعات بدهی را کامل کن');
+ let a=getData(keys.fines);
+ a.push({person:finePerson.value,amount:Number(fineAmount.value),
+ reason:fineReason.value,date:fineDate.value,due:fineDue.value,
+ status:'پرداخت نشده'});
+ saveData(keys.fines,a);
+ finePerson.value='';fineAmount.value='';fineReason.value='';
+ refreshAll();
+}
+
+function removeItem(key,index){
+ let a=getData(key);
+ a.splice(index,1);
+ saveData(key,a);
+ refreshAll();
+}
+
+function payFine(i){
+ let a=getData(keys.fines);
+ a[i].status='پرداخت شده';
+ a[i].amount=0;
+ saveData(keys.fines,a);
+ refreshAll();
+}
+
+function refreshAll(){
+ let f=getData(keys.finance);
+ let inc=f.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ let exp=f.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ document.getElementById('totalIncome').textContent=money(inc);
+ document.getElementById('totalExpense').textContent=money(exp);
+ document.getElementById('accIncome').textContent=money(inc);
+ document.getElementById('accExpense').textContent=money(exp);
+ document.getElementById('accBalance').textContent=money(inc-exp);
+ document.getElementById('accReport').textContent='درآمد: '+money(inc)+' | هزینه: '+money(exp)+' | سود یا زیان: '+money(inc-exp);
+
+ document.getElementById('invoiceCount').textContent=getData(keys.invoices).length;
+ document.getElementById('meetingCount').textContent=getData(keys.meetings).length;
+ document.getElementById('fineCount').textContent=getData(keys.fines).length;
+
+ document.getElementById('financeList').innerHTML=table('تراکنش‌ها',
+ ['عنوان','مبلغ','نوع','تاریخ'],
+ f.map((x,i)=>[x.title,money(x.amount),x.type==='income'?'درآمد':'هزینه',x.date||'-',`removeItem('${keys.finance}',${i})`]));
+
+ let m=getData(keys.meetings);
+ document.getElementById('meetingList').innerHTML=table('جلسات',
+ ['عنوان','شخص','تاریخ','ساعت'],
+ m.map((x,i)=>[x.title,x.person,x.date,x.time,`removeItem('${keys.meetings}',${i})`]));
+
+ let v=getData(keys.invoices);
+ document.getElementById('invoiceList').innerHTML=table('فاکتورها',
+ ['مشتری','شرح','مبلغ','تاریخ','وضعیت'],
+ v.map((x,i)=>[x.person,x.title,money(x.amount),x.date,x.status,`removeItem('${keys.invoices}',${i})`]));
+
+ let z=getData(keys.fines);
+ document.getElementById('fineList').innerHTML=table('لیست بدهی‌ها',
+ ['شخص','مبلغ','دلیل','تاریخ','وضعیت'],
+ z.map((x,i)=>[x.person,money(x.amount),x.reason,x.date,x.status,
+ `removeItem('${keys.fines}',${i})`]));
+
+ document.querySelectorAll('#fineList table tr').forEach((tr,i)=>{
+ if(i>0){
+ let cell=tr.insertCell(-1);
+ let b=document.createElement('button');
+ b.className='secondary';
+ b.textContent='ثبت پرداخت';
+ b.onclick=()=>payFine(i-1);
+ cell.appendChild(b);
+ }
+ });
+}
+
+function calcAdd(v){
+ calcDisplay.value+=v;
+}
+function clearCalc(){
+ calcDisplay.value='';
+}
+function calculate(){
+ try{
+ let expression=calcDisplay.value;
+ if(!/^[0-9+\-*/.() ]+$/.test(expression))throw Error();
+ let result=Function('"use strict";return ('+expression+')')();
+ if(!Number.isFinite(result))throw Error();
+ calcDisplay.value=result;
+ }catch(e){
+ alert('عبارت ریاضی درست نیست');
+ }
+}
+
+function saveProfile(){
+ localStorage.setItem('zavion_profile',JSON.stringify({
+ name:profileName.value,email:profileEmail.value,bio:profileBio.value
+ }));
+ profileResult.textContent='پروفایل ذخیره شد.';
+}
+
+function saveSettings(){
+ localStorage.setItem('zavion_site_name',siteName.value);
+ alert('تنظیمات ذخیره شد');
+}
+
+function clearData(){
+ if(!confirm('تمام اطلاعات آزمایشی پاک شوند؟'))return;
+ Object.values(keys).forEach(k=>localStorage.removeItem(k));
+ refreshAll();
+}
+
+function updateDate(){
+ const d=new Date();
+ const date=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{
+ year:'numeric',month:'2-digit',day:'2-digit'
+ }).format(d);
+ document.getElementById('todayDate').textContent=date;
+}
+
+updateDate();
+if(sessionStorage.getItem('zavion_user'))openApp();
+</script>
+</body>
+</html>
